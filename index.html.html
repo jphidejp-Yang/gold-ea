@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLD EA ラインナップ | ゴールドどらたん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E9C8;
+    --dark: #0E0E0E;
+    --dark2: #161616;
+    --dark3: #1F1F1F;
+    --dark4: #2A2A2A;
+    --text: #E8E6E0;
+    --text-muted: #8A8680;
+    --line-green: #06C755;
+    --red: #E84040;
+    --amber: #E8A030;
+    --teal: #20B08A;
+    --blue: #3A8BD4;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 72px 24px 56px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 100%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 5px 18px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  .hero h1 span { color: #fff; }
+  .hero p {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 40px 24px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-2px); }
+  .card:hover::before { opacity: 1; }
+  .card.featured {
+    border-color: rgba(58,139,212,0.4);
+    background: linear-gradient(135deg, var(--dark2), rgba(58,139,212,0.05));
+  }
+  .card.featured::before { opacity: 1; background: linear-gradient(90deg, transparent, var(--blue), transparent); }
+
+  .new-badge {
+    display: inline-block;
+    background: rgba(58,139,212,0.2);
+    color: #6BB4F0;
+    border: 1px solid rgba(58,139,212,0.3);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 4px;
+  }
+
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .card-name { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 500; color: #fff; letter-spacing: 0.02em; }
+  .card-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  .perf-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+  .p-red    { background: rgba(232,64,64,0.15);  color: #F07070; border: 1px solid rgba(232,64,64,0.2); }
+  .p-amber  { background: rgba(232,160,48,0.15); color: #EFC070; border: 1px solid rgba(232,160,48,0.2); }
+  .p-teal   { background: rgba(32,176,138,0.15); color: #50D0AA; border: 1px solid rgba(32,176,138,0.2); }
+  .p-blue   { background: rgba(58,139,212,0.15); color: #6BB4F0; border: 1px solid rgba(58,139,212,0.2); }
+
+  .card-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .meta-pill {
+    font-size: 11px;
+    background: var(--dark4);
+    color: var(--text-muted);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  .features { list-style: none; }
+  .features li {
+    font-size: 12px;
+    color: #A8A4A0;
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.55;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .features li:last-child { border-bottom: none; }
+  .features li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .line-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 0;
+    background: var(--line-green);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s;
+    margin-top: auto;
+  }
+  .line-btn:hover { opacity: 0.88; transform: scale(0.99); }
+  .line-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    text-align: center;
+    padding: 48px 24px 64px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    background: linear-gradient(180deg, transparent, rgba(201,168,76,0.04));
+  }
+  .footer-cta h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .footer-cta p { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+
+  .qr-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 14px; }
+  .qr-box {
+    width: 168px; height: 168px;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 8px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 32px rgba(201,168,76,0.15);
+  }
+  .qr-box canvas { width: 100% !important; height: 100% !important; }
+  .qr-label { font-size: 12px; color: var(--text-muted); }
+
+  .line-btn-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--line-green);
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: var(--radius-sm);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .line-btn-lg:hover { opacity: 0.88; transform: scale(0.99); }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(138,134,128,0.6);
+    padding: 16px 24px 32px;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .hero { padding: 48px 16px 40px; }
+    .grid { padding: 24px 16px; gap: 12px; }
+    .footer-cta { padding: 40px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">GOLD専用 自動売買システム</div>
+  <h1><span>9つの</span>EAラインナップ</h1>
+  <p>あなたのスタイル・資金規模に合ったEAが必ず見つかる。<br>詳細・料金・サポートはLINEへ。</p>
+</header>
+
+<!-- EA GRID -->
+<main class="grid">
+
+  <!-- 1. トレンドフォローEA -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">トレンドフォローEA</div>
+        <div class="card-sub">GOLD専用 順張りロジック</div>
+      </div>
+      <span class="perf-badge p-amber">10.4倍成長</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 15万円〜</span>
+      <span class="meta-pill">マイクロ 2,000円〜</span>
+    </div>
+    <ul class="features">
+      <li>移動平均線 × RSI × ADX でエントリー精度を最大化</li>
+      <li>ATRでナンピン幅を自動調整</li>
+      <li>最低30pipsルールでGOLD急変に対応</li>
+      <li>少額1,500円から運用可能</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 2. ORISONI -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">ORISONI</div>
+        <div class="card-sub">マイクロ口座最適化型</div>
+      </div>
+      <span class="perf-badge p-red">月利100〜200%</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 100万円〜</span>
+      <span class="meta-pill">マイクロ 1万円〜</span>
+    </div>
+    <ul class="features">
+      <li>1〜3日で元本回収も狙える爆益型</li>
+      <li>ナンピンフィルター + トレール機能搭載</li>
+      <li>稼働時間設定可能（MT4時間）</li>
+      <li>新規エントリー抑制フィルター付き</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 3. 恒眼EA -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">恒眼EA</div>
+        <div class="card-sub">365日稼働・安定収益型</div>
+      </div>
+      <span class="perf-badge p-amber">利益率480%</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 30万円〜</span>
+    </div>
+    <ul class="features">
+      <li>365日フル稼働可能</li>
+      <li>急騰急落フィルター + 指標停止機能</li>
+      <li>ATRを主軸に曜日・時間でロジック変化</li>
+      <li>決済ロジック2種類搭載</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 4. 狂利EA -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">狂利EA</div>
+        <div class="card-sub">ハイリスク・爆益特化型</div>
+      </div>
+      <span class="perf-badge p-red">想定月利2900%</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 10万円〜</span>
+      <span class="meta-pill">マイクロ 1万円〜</span>
+    </div>
+    <ul class="features">
+      <li>日利400%超えを誇る最狂EA</li>
+      <li>半日で元本回収も狙える超高速型</li>
+      <li>両建て × 順張りでロスカット確率を低減</li>
+      <li>稼働時間設定可能（日本時間）</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 5. 底眼EA -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">底眼EA</div>
+        <div class="card-sub">天底エントリー特化</div>
+      </div>
+      <span class="perf-badge p-amber">利率350%</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 20万円〜</span>
+      <span class="meta-pill">マイクロ 2,000円〜</span>
+    </div>
+    <ul class="features">
+      <li>ボリンジャーバンド3シグマ基準ロジック</li>
+      <li>スキップナンピン採用</li>
+      <li>急騰急落フィルター搭載</li>
+      <li>多彩なパラメータで柔軟に調整可能</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 6. 早眼EA -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">早眼EA</div>
+        <div class="card-sub">底眼強化型・天底エントリー</div>
+      </div>
+      <span class="perf-badge p-amber">月利200〜300%</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 20万円〜</span>
+      <span class="meta-pill">マイクロ 2,000円〜</span>
+    </div>
+    <ul class="features">
+      <li>ボリンジャーバンド2シグマ基準ロジック</li>
+      <li>スキップナンピン採用</li>
+      <li>天底エントリーロジックで早期参戦</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 7. 彩眼EA -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">彩眼EA</div>
+        <div class="card-sub">最新鋭AI搭載・相場自動判別</div>
+      </div>
+      <span class="perf-badge p-blue">FX利益率420%</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 20万円〜</span>
+      <span class="meta-pill">マイクロ 1万円〜</span>
+    </div>
+    <ul class="features">
+      <li>トレンド・レンジ相場を自動判別してエントリー</li>
+      <li>チャートカラーで相場状況を一目確認</li>
+      <li>ディフェンス / オフェンスモード切り替え</li>
+      <li>複数ロジック × 最新AIで精度を追求</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 8. コピトレHFM -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-name">コピトレHFM</div>
+        <div class="card-sub">プロの取引を自動コピー</div>
+      </div>
+      <span class="perf-badge p-teal">コツコツ安定型</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">$500〜</span>
+      <span class="meta-pill">通貨ペア GOLD</span>
+    </div>
+    <ul class="features">
+      <li>感情トレードを排除・プロの手法をそのままコピー</li>
+      <li>過去の運用実績を事前確認可能</li>
+      <li>チャートを常時監視不要・忙しい人でもOK</li>
+      <li>一撃型でなく安定重視スタイル</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+  <!-- 9. Third eye -->
+  <article class="card featured">
+    <div class="new-badge">注目の最新EA</div>
+    <div class="card-header">
+      <div>
+        <div class="card-name">Third eye</div>
+        <div class="card-sub">攻撃型 × 安定型ハイブリッド</div>
+      </div>
+      <span class="perf-badge p-red">月利400%以上</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-pill">STD 20万円〜</span>
+      <span class="meta-pill">マイクロ 2,000円〜</span>
+    </div>
+    <ul class="features">
+      <li>PF 3.35（超優秀）・100万円→半年で2,224万円実績</li>
+      <li>3大戦略：複合インジ / 特定時間帯両建て / SMAクロスオーバー</li>
+      <li>ZigZag + SMA + RSIで"だまし"を徹底回避</li>
+      <li>日本時間12〜13時限定の両建て戦略でリスク最小化</li>
+    </ul>
+    <a class="line-btn" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで詳細を見る
+    </a>
+  </article>
+
+</main>
+
+<!-- FOOTER CTA -->
+<footer class="footer-cta">
+  <h2>公式LINEへ参加する</h2>
+  <p>詳細・料金・導入サポートはすべてLINEにて。QRコードを読み取るか、下のボタンから。</p>
+  <div class="qr-wrap">
+    <div class="qr-box" id="qr-box"></div>
+    <div class="qr-label">読み取るとLINE公式アカウントに繋がります</div>
+    <a class="line-btn-lg" href="https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.63 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEを開く
+    </a>
+  </div>
+</footer>
+
+<p class="disclaimer">※ 掲載の利益率・実績はバックテストおよび過去の運用結果であり、将来の利益を保証するものではありません。FX取引はリスクを伴います。余裕資金での運用をお願いします。</p>
+
+<script>
+  QRCode.toCanvas(
+    document.createElement('canvas'),
+    'https://line.me/R/ti/p/@256wfunx?ts=09181640&oat_content=url',
+    { width: 152, margin: 1, color: { dark: '#000000', light: '#ffffff' } },
+    function(err, canvas) {
+      if (!err) {
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        document.getElementById('qr-box').appendChild(canvas);
+      }
+    }
+  );
+</script>
+</body>
+</html>
