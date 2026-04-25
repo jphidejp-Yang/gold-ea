@@ -1,5 +1,6 @@
 # GOLD EA SNS投稿素材集
 担当：紡ぎ（コンテンツ）／こえちゃん（SNS発信）
+発信アカウント：https://x.com/EA_station
 
 ---
 

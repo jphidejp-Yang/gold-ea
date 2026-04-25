@@ -1,5 +1,6 @@
 # 週次宣伝スケジュール
 担当：COTRAR（スケジュール）
+発信アカウント：https://x.com/EA_station
 
 ---
 
